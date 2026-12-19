@@ -40,7 +40,8 @@ h1 span{display:block;color:var(--gold);font-size:.78em;margin-top:4px}
 .fan{display:flex;justify-content:center;margin:22px 0 6px;height:clamp(96px,30vw,132px)}
 .fan img{width:clamp(68px,22vw,112px);height:clamp(68px,22vw,112px);border-radius:8px;border:3px solid #fff;box-shadow:0 10px 22px #0007;margin:0 clamp(-16px,-2.5vw,-8px);transform-origin:50% 120%;transition:transform .3s}
 .fan img:nth-child(1){transform:rotate(-16deg) translateY(14px)}.fan img:nth-child(2){transform:rotate(-8deg) translateY(4px)}
-.fan img:nth-child(3){transform:translateY(-2px);z-index:2}.fan img:nth-child(4){transform:rotate(8deg) translateY(4px)}
+.nuevo-wrap{position:relative;z-index:3;display:block;margin:0 clamp(-16px,-2.5vw,-8px);transform:translateY(-8px) scale(1.08)}.nuevo-wrap img{margin:0!important}
+.nuevo{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;background:var(--red);color:#fff;font:800 12px/1 Nunito,sans-serif;padding:5px 9px;border-radius:999px;border:2px solid var(--gold);box-shadow:0 3px 8px #0006}.fan img:nth-child(4){transform:rotate(8deg) translateY(4px)}
 .fan img:nth-child(5){transform:rotate(16deg) translateY(14px)}
 .ribbon{display:inline-block;margin-top:14px;background:var(--red);color:#fff;font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;border:2px solid var(--gold);box-shadow:0 4px 12px #0005}
 body.canal .ribbon{display:none}
@@ -48,9 +49,9 @@ body.canal .ribbon{display:none}
 <header class="hero">
   <img class="logo" src="img/logo.jpg" alt="Logo de Historias que enseñan">
   <h1>Historias que enseñan<span>Stories That Teach</span></h1>
-  <p class="tag">Cuentos clásicos ilustrados para regalar<br>Illustrated classic tales to give</p>
+  <p class="tag">Cuentos clásicos ilustrados para regalar<br>Illustrated classic tales to give<br><b style="color:var(--gold2)">Nuevo: Hansel y Gretel · New: Hansel and Gretel</b></p>
   <div class="fan" aria-hidden="true">
-    <img src="img/es_patito.jpg" alt=""><img src="img/es_principe.jpg" alt=""><img src="img/es_gigante.jpg" alt=""><img src="img/es_traje.jpg" alt=""><img src="img/es_amigo.jpg" alt="">
+    <img src="img/es_patito.jpg" alt=""><img src="img/es_principe.jpg" alt=""><span class="nuevo-wrap"><img src="img/es_hansel.jpg" alt=""><b class="nuevo">¡Nuevo! · New!</b></span><img src="img/es_traje.jpg" alt=""><img src="img/es_amigo.jpg" alt="">
   </div>
   <div class="ribbon">El regalo perfecto para esta Navidad<br>The perfect Christmas gift</div>
 </header>
@@ -67,7 +68,7 @@ body.canal .ribbon{display:none}
 .card h3{font:700 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:10px 0 2px}
 .fmt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .fmt span{font-size:13px;font-weight:700;background:#fdecc0;border:1px solid #e3c272;padding:3px 10px;border-radius:999px}
-.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 .strip img{width:100%;aspect-ratio:1;border-radius:6px;object-fit:cover;box-shadow:0 2px 6px #0003}
 .go{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;background:var(--red);color:#fff;font-weight:800;font-size:17px;min-height:50px;border-radius:12px}
 </style>
@@ -78,14 +79,14 @@ body.canal .ribbon{display:none}
     <h3>Colección en español</h3>
     <div class="fmt"><span>Tapa blanda</span><span>Tapa dura</span><span>Kindle</span></div>
     <div class="strip" id="stripEs"></div>
-    <div class="go">Ver los 5 libros en Amazon →</div>
+    <div class="go">Ver los 6 libros en Amazon →</div>
   </a>
   <a class="card" href="https://www.amazon.com/dp/B0HNRKNZYS" target="_blank" rel="noopener">
     <div class="top"><img class="brand" src="img/amazon.png" alt="Amazon"><span class="lang">English</span></div>
     <h3>English collection</h3>
     <div class="fmt"><span>Paperback</span><span>Hardcover</span><span>Kindle</span></div>
     <div class="strip" id="stripEn"></div>
-    <div class="go">See the 5 books on Amazon →</div>
+    <div class="go">See the 6 books on Amazon →</div>
   </a>
 </section>
 
@@ -145,7 +146,8 @@ const B=[
  {k:'traje', es:['El traje nuevo del emperador','6843664083'], en:["The Emperor's New Clothes",'6842717839']},
  {k:'amigo', es:['El Amigo Fiel','6843665216'], en:['The Devoted Friend','6842716700']}
 ];
-const strip=l=>B.map(b=>`<img src="img/${l}_${b.k}.jpg" alt="${b[l][0]}" loading="lazy">`).join('');
+const NEW={k:'hansel',es:['Hansel y Gretel'],en:['Hansel and Gretel']};
+const strip=l=>[NEW,...B].map(b=>`<img src="img/${l}_${b.k}.jpg" alt="${b[l][0]}" loading="lazy">`).join('');
 document.getElementById('stripEs').innerHTML=strip('es');
 document.getElementById('stripEn').innerHTML=strip('en');
 const rows=(l,cta)=>B.map(b=>`<a class="book" href="https://books.apple.com/us/book/id${b[l][1]}" target="_blank" rel="noopener"><img src="img/${l}_${b.k}.jpg" alt="" loading="lazy"><span>${b[l][0]}</span><i>${cta}</i></a>`).join('');
